@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MILO Portal</title>
-<meta name="description" content="Everything for MILO, the ESP32 MIDI foot controller: user guide, video walkthroughs, browser-based firmware flashing, and MILO Mini.">
+<meta name="description" content="Everything for MILO2 and MILO2a, the ESP32 foot controller for Boss Katana Gen3, Katana Go and GX-1: user guide, videos and browser-based firmware flashing.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MILO Portal">
-<meta property="og:description" content="User guide, video walkthroughs, firmware flashing, and MILO Mini for the MILO MIDI foot controller.">
+<meta property="og:description" content="User guide, videos and firmware flashing for MILO2 and MILO2a, the foot controller for Boss Katana and GX-1.">
 <meta property="og:image" content="images/milo-top-view.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -89,6 +89,20 @@
   .intro-figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .intro-figure img{width:100%;height:auto;display:block;background:#000}
   .intro-figure figcaption{padding:10px 12px;font-size:11.5px;color:var(--dim);line-height:1.45}
+
+  /* ---------- Model table / badges ---------- */
+  table.models{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 4px}
+  table.models th,table.models td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  table.models th{color:var(--green);font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  table.models td:first-child{color:var(--dim);white-space:nowrap}
+  .badge{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+         border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  .card ul{padding-left:20px;margin:6px 0 0}
+  .card ul li{font-size:13.5px;margin-bottom:6px}
+  .steps{padding-left:20px;margin:6px 0 0}
+  .steps li{font-size:13.5px;margin-bottom:8px}
+  .note{font-size:12.5px;color:var(--dim)}
+  .note b{color:var(--amber);font-weight:600}
 
   /* ---------- Tabs ---------- */
   .tabs{
@@ -234,28 +248,29 @@
   <header>
     <p class="eyebrow">MILO</p>
     <h1>MILO Portal</h1>
+    <p class="note" style="margin:0">MILO2 · MILO2a</p>
   </header>
 
   <!-- ============ INTRO SECTION ============ -->
   <section class="intro">
     <h2 class="section-title">MILO Introduction</h2>
     <img class="intro-hero" src="images/milo-top-view.png" alt="MILO top view showing footswitches and touch screen">
-    <p>It's a smart (micro controller powered) platform that has a couple unique features:</p>
+    <p>MILO is a smart foot controller for <b>Boss Katana Gen3</b> (50 W and 100 W), <b>Katana Go</b> (guitar and bass) and the <b>GX-1</b>. It connects to your amp over Bluetooth, with 8 footswitches, a 4" touch screen and 4 jacks for expression pedals or MIDI.</p>
     <ol>
-      <li><b>It's Intelligent</b> — for Boss devices, like the Katana Go, MILO syncs the device, meaning it reads the entire device and saves all the information. So, after syncing, when you start MILO it will read its Katana Go saved configuration. This allows MILO to present you with all the presets, along with their titles. You can navigate through the 30 presets, and when you select one, it takes you to the effects page associated with that preset with the on/off states shown. From the effects page you can toggle effects on and off, as well as the pedal effects.</li>
-      <li><b>Create your own effects (Stomps) and save them</b> — You can go to the effect edit page and set the parameters of any effect any way you want. From any preset, you can turn your own effect creations on and off on Stomps page 1 and 2 (16 extra effects).</li>
-      <li><b>Create custom expression pedal parameter controls</b> — from the effect editor page, you can set nearly any parameter (100's to choose from) to any of the 4 expression pedal jacks. For example one Stomp on/off pedal to enable the Amp volume and gain to be set to expression pedals 3 and 4. Super useful. You could also assign the Solo level to expression jack 0, to adjust during a solo. The options with this are limitless.</li>
+      <li><b>It's Intelligent</b> — MILO syncs your device: it reads every patch and effect and saves them. After that, MILO shows all your patches by name. Pick one and MILO jumps to its effects, with each effect's on/off state shown, ready to switch.</li>
+      <li><b>Stomps — your own effects</b> — in the browser stomp editor, set any effect's parameters the way you want and save it to a Stomps switch: 14 Stomps on two pages, ready under any patch. Snaps turn a group of effects on or off with one press.</li>
+      <li><b>Expression pedals on almost anything</b> — assign nearly any parameter to any of the 4 pedal jacks, with your own heel and toe settings. One Stomp can move volume and gain together on one pedal, each showing its own bar on the screen. Only one switch uses a pedal at a time, so turning a new one on hands the pedal over.</li>
+      <li><b>Your phone or tablet as a second screen</b> — join MILO's own WiFi, <b>MILO-NET</b>, open <b>192.168.4.1</b> and use Live Mode as a big mirror of the footswitches, or to press them by touch.</li>
     </ol>
-    <p>All the Stomps (effects, expression pedals and snaps) are saved to 16 footpedal slots, to be used during any preset.</p>
 
     <div class="intro-grid">
       <figure class="intro-figure">
         <img src="images/milo-front-panel.png" alt="MILO front panel showing USB-C, power jack, and TRS jacks">
-        <figcaption>Front panel — includes: USB-C (power, new firmware, backups), 9V power jack, 4 TRS jacks for expression pedals or MIDI device connection</figcaption>
+        <figcaption>Connections — USB-C (power and firmware updates), 9 V power jack, 4 TRS jacks for expression pedals or MIDI out</figcaption>
       </figure>
       <figure class="intro-figure">
         <img src="images/milo-expression-pedals.png" alt="MILO connected to two expression pedals">
-        <figcaption>Expression Pedals — plug in up to 4 expression pedals</figcaption>
+        <figcaption>Expression pedals — plug in up to 4</figcaption>
       </figure>
     </div>
   </section>
@@ -265,17 +280,17 @@
     <button class="tab-btn" id="tabBtnGuide" role="tab" aria-selected="true" aria-controls="panelGuide">User Guide</button>
     <button class="tab-btn" id="tabBtnVideos" role="tab" aria-selected="false" aria-controls="panelVideos">Videos</button>
     <button class="tab-btn" id="tabBtnFlash" role="tab" aria-selected="false" aria-controls="panelFlash">Firmware Flashing</button>
-    <button class="tab-btn" id="tabBtnMini" role="tab" aria-selected="false" aria-controls="panelMini">MILO Mini!</button>
+    <button class="tab-btn" id="tabBtnMini" role="tab" aria-selected="false" aria-controls="panelMini">MILO2 Family</button>
   </div>
 
   <!-- ============ USER GUIDE PANEL ============ -->
   <section class="tab-panel active" id="panelGuide" role="tabpanel">
     <div class="card">
-      <h3>MILO User Guide</h3>
-      <p>The full functional guide to MILO — presets, Stomps, expression pedal assignment, and syncing with your Boss device.</p>
+      <h3>MILO2 User Manual</h3>
+      <p>The full guide to MILO2 and MILO2a: connecting to your amp, patches, effects, Stomps and Snaps, expression pedals, the browser editors and Live Mode.</p>
       <div class="row">
-        <a class="button-link" href="MILO-User-Guide.docx" target="_blank" rel="noopener">
-          📘 Open MILO User Guide (.docx)
+        <a class="button-link" href="MILO2_Manual.docx" target="_blank" rel="noopener">
+          📘 Open the MILO2 User Manual (.docx)
         </a>
       </div>
     </div>
@@ -300,7 +315,16 @@
 
     <div class="card">
       <h3>Instructions</h3>
-      <p>Refer to User Guide for flashing instructions.</p>
+      <ol class="steps">
+        <li>Use <b>Chrome</b> or <b>Edge</b> on a computer (Windows, Mac or Linux).</li>
+        <li>Plug MILO into the computer with a USB cable. On MILO2, use the USB-C port; on a MILO 1 board (MILO2a), its USB port.</li>
+        <li>Press <b>Connect device</b> and pick MILO's port in the list (the one that appears when you plug MILO in).</li>
+        <li>The right firmware is picked for your board: <b>MILO2</b> or <b>MILO2a</b>.</li>
+        <li>Press <b>Flash firmware</b> and wait for 100% (a few minutes). Keep the cable plugged in.</li>
+        <li>Unplug MILO and plug it back in. It starts with the new firmware.</li>
+      </ol>
+      <p class="note"><b>This is a fresh install.</b> It replaces MILO's firmware, the editor pages and all saved settings, layouts and Stomps. Upgrading a MILO 1? Your old MILO 1 layouts can't be used by MILO2a: after flashing, MILO2a connects to your amp, syncs it, and sets up its built-in layouts for you.</p>
+      <p class="note">Can't connect? Try another USB cable (some only charge), close any other program using the port (like the Arduino IDE), or hold MILO's BOOT button while you press Connect.</p>
     </div>
 
     <div class="card">
@@ -316,9 +340,9 @@
     </div>
 
     <div class="card">
-      <h3>2 · Choose a version</h3>
+      <h3>2 · Firmware</h3>
       <select id="versionSelect" disabled>
-        <option>Loading versions…</option>
+        <option>Loading…</option>
       </select>
       <p class="version-notes" id="versionNotes"></p>
     </div>
@@ -342,35 +366,34 @@
     </div>
   </section>
 
-  <!-- ============ MILO MINI PANEL ============ -->
+  <!-- ============ MILO2 FAMILY PANEL ============ -->
   <section class="tab-panel" id="panelMini" role="tabpanel">
-    <div class="intro-grid">
-      <figure class="intro-figure">
-        <img src="images/milo-mini-enclosure.png" alt="MILO Mini enclosure rendering with four numbered jacks">
-        <figcaption>MILO Mini — full design from Autodesk Fusion: PCB assembly, schematic &amp; enclosure</figcaption>
-      </figure>
-      <figure class="intro-figure">
-        <img src="images/milo-mini-inside.png" alt="MILO Mini exploded view showing the controller board, jacks, and enclosure lid">
-        <figcaption>Inside MILO Mini — controller board and four TRS jacks, exploded view</figcaption>
-      </figure>
+    <div class="card">
+      <h3>One firmware, several MILOs</h3>
+      <p>Every MILO runs the same firmware and uses the same browser editors. They differ in their hardware:</p>
+      <ul>
+        <li><b>MILO2</b> — 4" touch screen, 8 footswitches, 4 jacks (expression pedals of either wiring, or MIDI out).</li>
+        <li><b>MILO2a</b> — a MILO 1 upgraded to the MILO2 firmware: same screen and footswitches, with a few limits (below).</li>
+        <li><b>MILO2-h</b> — headless: footswitches and jacks, no screen. Your phone or tablet is the display.</li>
+        <li><b>MILO2-m</b> (MILO mini) <span class="badge">Coming soon</span> — 4 jacks in a small box, controlled from your phone or tablet. Working prototype.</li>
+      </ul>
     </div>
 
-    <div class="card mini-summary">
-      <h3>What is MILO Mini?</h3>
-      <p>A small controller for live control of any MIDI-controllable gear, from your laptop, tablet, or phone.</p>
-      <ul>
-        <li>Four TRS jacks, in any combination of MIDI out and expression pedal in.</li>
-        <li>Edit your device's MIDI configuration and save it to MILO Mini's flash memory.</li>
-        <li>Keep configurations for several devices: Boss Katana Go, GX-1, Katana Gen 3 amps, RC500 Looper / Rhythm.</li>
-        <li>Reads all patch and effect settings from these Boss devices and saves them for fast loading and live use.</li>
-        <li>ESP32-S3 inside. Power it from a standard 9V jack or over USB-C, which also handles firmware updates.</li>
-      </ul>
-      <p>The full introduction has screenshots of the edit screens and the Live Mode views.</p>
-      <div class="row">
-        <a class="button-link" href="MiloMiniDocV1.docx" target="_blank" rel="noopener">
-          📘 Open MILO Mini introduction (.docx)
-        </a>
-      </div>
+    <div class="card">
+      <h3>MILO2 and MILO2a compared</h3>
+      <table class="models">
+        <tr><th></th><th>MILO2</th><th>MILO2a (MILO 1)</th></tr>
+        <tr><td>Amps</td><td>Katana Gen3, Katana Go, GX-1</td><td>Same</td></tr>
+        <tr><td>Screen, footswitches</td><td>4" touch, 8 switches</td><td>Same</td></tr>
+        <tr><td>Expression pedals</td><td>4, either wiring (detected)</td><td>4, Boss/Roland wiring</td></tr>
+        <tr><td>MIDI out on jacks</td><td>Yes (MIDI A or B)</td><td>No</td></tr>
+        <tr><td>Stomps, Snaps</td><td>14 Stomps, Snaps</td><td>Same</td></tr>
+        <tr><td>Layouts</td><td>16</td><td>6</td></tr>
+        <tr><td>Commands per switch</td><td>6</td><td>3</td></tr>
+        <tr><td>Browser pages open at once</td><td>Several</td><td>One</td></tr>
+        <tr><td>Screenshots page</td><td>Yes</td><td>No</td></tr>
+      </table>
+      <p class="note">MILO2a has less memory than MILO2, which sets its limits.</p>
     </div>
   </section>
 
@@ -405,12 +428,12 @@ if (!('serial' in navigator)) {
 }
 
 /* ---------------- Tabs ---------------- */
-// Each tab has a name used in the page address, e.g. index.html#mini opens the MILO Mini tab.
+// Each tab has a name used in the page address, e.g. index.html#family opens the MILO2 Family tab.
 const tabs = [
   { name: 'guide',  btn: document.getElementById('tabBtnGuide'),  panel: document.getElementById('panelGuide') },
   { name: 'flash',  btn: document.getElementById('tabBtnFlash'),  panel: document.getElementById('panelFlash') },
   { name: 'videos', btn: document.getElementById('tabBtnVideos'), panel: document.getElementById('panelVideos') },
-  { name: 'mini',   btn: document.getElementById('tabBtnMini'),   panel: document.getElementById('panelMini') },
+  { name: 'family', btn: document.getElementById('tabBtnMini'),   panel: document.getElementById('panelMini') },
 ];
 function selectTab(target, updateAddress = true) {
   tabs.forEach(t => {
@@ -425,7 +448,8 @@ function selectTab(target, updateAddress = true) {
 tabs.forEach(t => t.btn.addEventListener('click', () => selectTab(t)));
 
 function tabFromAddress() {
-  const name = decodeURIComponent(location.hash.replace('#', '')).toLowerCase();
+  let name = decodeURIComponent(location.hash.replace('#', '')).toLowerCase();
+  if (name === 'mini') name = 'family';            // old links to the MILO Mini tab
   return tabs.find(t => t.name === name) || null;
 }
 // Open the tab named in the address when the page loads, and scroll down to the tab bar.
@@ -440,7 +464,9 @@ window.addEventListener('hashchange', () => {
 });
 
 let device = null, transport = null, esploader = null;
-let manifest = [];
+let manifest = [];   // every entry in firmware/manifest.json
+let shown = [];      // the entries for the connected board (all of them before connecting)
+let chipName = '';   // "ESP32" (MILO2a) or "ESP32-S3" (MILO2), once connected
 
 function log(msg, cls) {
   const line = document.createElement('div');
@@ -456,12 +482,34 @@ function setStatus(state, text) {
 }
 
 function updateFlashButton() {
-  els.flash.disabled = !(esploader && manifest.length > 0);
+  els.flash.disabled = !(esploader && shown.length > 0);
 }
 
 function updateVersionNotes() {
-  const entry = manifest[els.versionSelect.selectedIndex];
+  const entry = shown[els.versionSelect.selectedIndex];
   els.versionNotes.textContent = entry && entry.notes ? entry.notes : '';
+}
+
+// The list shows only the firmware made for the connected board's chip, so a
+// MILO 1 board (ESP32) gets MILO2a and a MILO2 (ESP32-S3) gets MILO2. Before
+// connecting it shows everything. An entry without "chip" is shown for any board.
+function renderVersions() {
+  shown = chipName ? manifest.filter(e => !e.chip || e.chip === chipName) : manifest.slice();
+  els.versionSelect.innerHTML = '';
+  if (shown.length === 0) {
+    els.versionSelect.innerHTML = '<option>No MILO firmware for this board</option>';
+    els.versionSelect.disabled = true;
+    if (chipName) log(`This board is an ${chipName}: there is no MILO firmware for it.`, 'err');
+  } else {
+    shown.forEach(entry => {
+      const opt = document.createElement('option');
+      opt.textContent = optionLabel(entry);
+      els.versionSelect.appendChild(opt);
+    });
+    els.versionSelect.disabled = false;
+  }
+  updateVersionNotes();
+  updateFlashButton();
 }
 
 function optionLabel(entry) {
@@ -476,15 +524,7 @@ async function loadManifest() {
     manifest = await res.json();
     if (!Array.isArray(manifest) || manifest.length === 0) throw new Error('manifest.json is empty');
 
-    els.versionSelect.innerHTML = '';
-    manifest.forEach(entry => {
-      const opt = document.createElement('option');
-      opt.textContent = optionLabel(entry);
-      els.versionSelect.appendChild(opt);
-    });
-    els.versionSelect.disabled = false;
-    updateVersionNotes();
-    updateFlashButton();
+    renderVersions();
     log(`Loaded ${manifest.length} firmware version(s).`, 'dim');
   } catch (err) {
     els.versionSelect.innerHTML = '<option>No versions available</option>';
@@ -555,12 +595,15 @@ els.connect.addEventListener('click', async () => {
     esploader = new ESPLoader({ transport, baudrate: 115200, terminal });
 
     log('Connecting…');
-    const chipName = await esploader.main();
-    setStatus('on', `Connected · ${chipName}`);
-    log(`Connected to ${chipName}`);
+    const chipDesc = await esploader.main();
+    chipName = esploader.chip.CHIP_NAME;            // "ESP32" or "ESP32-S3"
+    const board = chipName === 'ESP32-S3' ? 'MILO2' : chipName === 'ESP32' ? 'MILO2a (MILO 1 board)' : chipName;
+    setStatus('on', `Connected · ${board}`);
+    log(`Connected to ${chipDesc}`);
     els.connect.disabled = true;
     els.disconnect.disabled = false;
-    updateFlashButton();
+    renderVersions();
+    if (shown.length) log(`Firmware for this board: ${shown[0].version}`);
   } catch (err) {
     setStatus('err', 'Connection failed');
     log('Error: ' + (err.message || err), 'err');
@@ -573,7 +616,8 @@ els.disconnect.addEventListener('click', async () => {
     if (esploader) await esploader.after('hard_reset');
     if (transport) await transport.disconnect();
   } catch (e) { /* ignore */ }
-  esploader = null; transport = null; device = null;
+  esploader = null; transport = null; device = null; chipName = '';
+  renderVersions();
   setStatus('', 'Not connected');
   els.connect.disabled = false;
   els.disconnect.disabled = true;
@@ -582,8 +626,12 @@ els.disconnect.addEventListener('click', async () => {
 });
 
 els.flash.addEventListener('click', async () => {
-  if (!esploader || manifest.length === 0) return;
-  const entry = manifest[els.versionSelect.selectedIndex];
+  if (!esploader || shown.length === 0) return;
+  const entry = shown[els.versionSelect.selectedIndex];
+  if (entry.chip && entry.chip !== chipName) {          // never put the wrong firmware on a board
+    log(`${entry.version} is for ${entry.chip}, but this board is ${chipName}.`, 'err');
+    return;
+  }
 
   els.flash.disabled = true;
   els.connect.disabled = true;
