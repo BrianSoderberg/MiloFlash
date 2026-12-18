@@ -1,4 +1,4 @@
 [
-  { "version": "v1.5", "file": "MiloV1_5_ino_merged.bin", "notes": "Latest — recommended" },
-  { "version": "v1.4", "file": "MiloV1_4_ino_merged.bin", "notes": "May fail" }
+  { "version": "MILO2 v2.0",  "chip": "ESP32-S3", "file": "MILO2_full.bin",  "notes": "MILO2, MILO2-h, MILO2-m" },
+  { "version": "MILO2a v2.0", "chip": "ESP32",    "file": "MILO2a_full.bin", "notes": "MILO 1 boards" }
 ]
