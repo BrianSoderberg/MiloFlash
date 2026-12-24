@@ -647,7 +647,7 @@ els.flash.addEventListener('click', async () => {
     log(`Downloaded ${entry.file} (${data.length.toLocaleString()} bytes).`);
 
     els.progressText.textContent = 'Flashing…';
-    await esploader.writeFlash({
+    const flashOnce = (label) => esploader.writeFlash({
       fileArray: [{ data, address: 0x0 }],
       flashMode: 'keep',
       flashFreq: 'keep',
@@ -658,9 +658,29 @@ els.flash.addEventListener('click', async () => {
         const pct = Math.round((written / total) * 100);
         els.progressBar.style.width = pct + '%';
         els.progressPct.textContent = pct + '%';
-        els.progressText.textContent = `Flashing ${entry.version}…`;
+        els.progressText.textContent = `${label} ${entry.version}…`;
       },
     });
+    // A USB glitch can spoil one block on the way (seen as "Failed to write
+    // compressed data ... status 193"). One retry from the start almost always
+    // goes through: reconnect to the board, then flash the whole image again.
+    try {
+      await flashOnce('Flashing');
+    } catch (firstErr) {
+      log('Flash interrupted: ' + (firstErr.message || firstErr), 'warn');
+      log('Trying once more from the start…', 'warn');
+      els.progressBar.style.width = '0%';
+      els.progressPct.textContent = '0%';
+      els.progressText.textContent = 'Reconnecting…';
+      await esploader.main();                     // reset the board into its loader again
+      try {
+        await flashOnce('Flashing again:');
+      } catch (secondErr) {
+        log('The retry failed too. Usually this is the USB cable or port: plug MILO straight into the ' +
+            'computer (no hub), try another cable or USB port, then press Disconnect, Connect device and Flash again.', 'err');
+        throw secondErr;
+      }
+    }
 
     els.progressText.textContent = 'Done';
     els.progressPct.textContent = '100%';
